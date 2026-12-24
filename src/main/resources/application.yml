@@ -1,0 +1,20 @@
+spring:
+    application:
+        name: profile-application
+    cloud:
+        config:
+            uri: http://localhost:8888
+            fail-fast: true
+    config:
+        import: optional:configserver:http://localhost:8888
+    profiles:
+        active:
+            - default
+
+eureka:
+    client: 
+        service-url:
+            defaultZone: http://localhost:8761/eureka/
+
+    instance:
+        prefer-ip-address: false
